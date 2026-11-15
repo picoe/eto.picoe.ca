@@ -51,4 +51,4 @@ If you prefer one project per platform, create the app with `--separate-projects
 ## Next steps
 
 - Follow the [Tutorials](../Tutorials) to build out your first app.
-- When you're ready to ship, see [Publishing Your Application](../Guides/Publishing-your-app).
+- When you're ready to ship, see [Publishing Your App](../Publishing).

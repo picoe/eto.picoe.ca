@@ -1,6 +1,6 @@
 ---
 title: "Guides"
-weight: 6
+weight: 7
 ---
 
 Deep dives for common Eto.Forms tasks:
@@ -9,8 +9,6 @@ Deep dives for common Eto.Forms tasks:
 - [Styling](./Styling) – Apply platform-specific tweaks or shared styling logic.
 - [Custom Platform Controls](./Custom-Platform-Controls) – Build custom handlers for native controls.
 - [Embedding Eto.Forms](./Embedding) – Mix Eto.Forms with existing native applications.
-- [Mac Code Signing and Notarization](./Mac-Code-Signing-and-Notarization) – Ship macOS apps safely.
 - [Troubleshooting](./Troubleshooting) – Track down and fix common issues.
-- [Publishing your App](./Publishing-your-app) – Package and distribute finished apps.
 - [Feature Detection](./Feature-Detection) – Detect platform capabilities at runtime.
 - [XAML Tips and Tricks](./Xaml-Tips-and-Tricks) – Get more from Eto.Forms XAML support.

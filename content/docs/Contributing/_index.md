@@ -1,6 +1,6 @@
 ---
 title: "Contributing"
-weight: 7
+weight: 8
 ---
 
 ## Code conventions

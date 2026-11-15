@@ -19,7 +19,7 @@ chmod +x MyApp.app/Contents/MacOS/MyApp
 xattr -c MyApp.app
 ```
 
-To give your app to other people, [sign and notarize it](./Mac-Code-Signing-and-Notarization) instead.
+To give your app to other people, [sign and notarize it](../Publishing/Mac#code-signing-and-notarization) instead.
 
 ## A Mac app doesn't run from the command line
 
