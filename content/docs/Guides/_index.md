@@ -11,4 +11,3 @@ Deep dives for common Eto.Forms tasks:
 - [Embedding Eto.Forms](./Embedding) – Mix Eto.Forms with existing native applications.
 - [Troubleshooting](./Troubleshooting) – Track down and fix common issues.
 - [Feature Detection](./Feature-Detection) – Detect platform capabilities at runtime.
-- [XAML Tips and Tricks](./Xaml-Tips-and-Tricks) – Get more from Eto.Forms XAML support.

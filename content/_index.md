@@ -40,10 +40,8 @@ public class MainForm : Form
 ```
 
 ```csharp {tab="xaml" title="MainForm.xeto.cs"}
-public class MainForm : Form
+public partial class MainForm : Form
 {
-    TextBox nameBox;
-
     public MainForm() => XamlReader.Load(this);
 
     protected void HandleSayHello(object sender, EventArgs e) =>
@@ -70,11 +68,9 @@ public class MainForm : Form
 ```
 
 ```csharp {tab="json" title="MainForm.jeto.cs"}
-public class MainForm : Form
+public partial class MainForm : Form
 {
-    TextBox nameBox;
-
-    public MainForm() => JsonReader.Load(this);
+    public MainForm() => JetoReader.Load(this);
 
     protected void HandleSayHello(object sender, EventArgs e) =>
         MessageBox.Show(this, $"Hello, {nameBox.Text}!");

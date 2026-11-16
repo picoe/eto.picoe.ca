@@ -21,6 +21,26 @@ There are also tabs for F#, from `dotnet new etoapp -lang "F#" -o MyApp`, and fo
 
 Run the app with `dotnet run` (or F5 in your IDE) and you'll see a window with a menu, a toolbar and some text.
 
+### Xaml and Json apps
+
+The samples use features from Eto.Forms 2.14 that the templates don't set up yet, so make these changes first:
+
+- **Xaml**: make `MainForm` `partial` in `MainForm.xeto.cs`. Fields for named controls are then [generated for you](../Xeto-and-Jeto/Compiling#fields-for-named-controls).
+- **Json**: load the `.jeto` file with `JetoReader` from `Eto.Serialization.Xaml`, instead of `JsonReader` from `Eto.Serialization.Json`:
+
+    ```sh
+    dotnet add package Eto.Serialization.Xaml
+    dotnet remove package Eto.Serialization.Json
+    ```
+
+    ```xml {title="MyApp.csproj"}
+    <PropertyGroup>
+      <EtoXamlJeto>True</EtoXamlJeto>
+    </PropertyGroup>
+    ```
+
+    Then in `MainForm.jeto.cs`, change `using Eto.Serialization.Json;` to `using Eto.Serialization.Xaml;`, `JsonReader.Load(this)` to `JetoReader.Load(this)`, and make `MainForm` `partial`. See [Jeto with Eto.Serialization.Xaml](../Xeto-and-Jeto/Jeto-with-Xaml) for what this gets you.
+
 ## What the template gives you
 
 **Program.cs** starts the app. `Platform.Detect` picks the platform you built for, so the same code runs everywhere:
@@ -147,9 +167,9 @@ public partial class MainForm : Form
 ```
 
 ```csharp {tab="xaml" title="MainForm.xeto.cs"}
-public class MainForm : Form
+public partial class MainForm : Form
 {
-    TextBox nameBox; // set from x:Name in MainForm.xeto
+    // nameBox is generated from x:Name in MainForm.xeto
 
     public MainForm()
     {
@@ -178,13 +198,13 @@ public class MainForm : Form
 ```
 
 ```csharp {tab="json" title="MainForm.jeto.cs"}
-public class MainForm : Form
+public partial class MainForm : Form
 {
-    TextBox nameBox; // set from $name in MainForm.jeto
+    // nameBox is generated from $name in MainForm.jeto
 
     public MainForm()
     {
-        JsonReader.Load(this);
+        JetoReader.Load(this);
     }
 
     protected void HandleSayHello(object sender, EventArgs e)

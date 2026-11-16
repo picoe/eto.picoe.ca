@@ -159,7 +159,7 @@ public MainForm()
 ```csharp {tab="json" title="MainForm.jeto.cs"}
 public MainForm()
 {
-    JsonReader.Load(this);
+    JetoReader.Load(this);
     DataContext = new MainViewModel();
 }
 ```
@@ -255,7 +255,7 @@ public MainForm()
 ```csharp {tab="json" title="MainForm.jeto.cs"}
 public MainForm()
 {
-    JsonReader.Load(this);
+    JetoReader.Load(this);
 
     var model = new MainViewModel();
     DataContext = model;

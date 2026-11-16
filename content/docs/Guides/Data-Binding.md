@@ -128,7 +128,7 @@ public class MyModel : INotifyPropertyChanged
 ```cs {tab="json" title="MyForm.jeto.cs"}
 public MyForm()
 {
-    JsonReader.Load(this);
+    JetoReader.Load(this);
 
     // set the view model for the form and all child controls
     DataContext = new MyModel { MyString = "Hello!" };
