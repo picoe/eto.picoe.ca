@@ -25,7 +25,7 @@ Run the app with `dotnet run` (or F5 in your IDE) and you'll see a window with a
 
 The samples use features from Eto.Forms 2.14 that the templates don't set up yet, so make these changes first:
 
-- **Xaml**: make `MainForm` `partial` in `MainForm.xeto.cs`. Fields for named controls are then [generated for you](../Xeto-and-Jeto/Compiling#fields-for-named-controls).
+- **Xaml**: make `MainForm` `partial` in `MainForm.xeto.cs`. Fields for named controls are then [generated for you](../Declarative-UI/Compiling#fields-for-named-controls).
 - **Json**: load the `.jeto` file with `JetoReader` from `Eto.Serialization.Xaml`, instead of `JsonReader` from `Eto.Serialization.Json`:
 
     ```sh
@@ -39,7 +39,7 @@ The samples use features from Eto.Forms 2.14 that the templates don't set up yet
     </PropertyGroup>
     ```
 
-    Then in `MainForm.jeto.cs`, change `using Eto.Serialization.Json;` to `using Eto.Serialization.Xaml;`, `JsonReader.Load(this)` to `JetoReader.Load(this)`, and make `MainForm` `partial`. See [Jeto with Eto.Serialization.Xaml](../Xeto-and-Jeto/Jeto-with-Xaml) for what this gets you.
+    Then in `MainForm.jeto.cs`, change `using Eto.Serialization.Json;` to `using Eto.Serialization.Xaml;`, `JsonReader.Load(this)` to `JetoReader.Load(this)`, and make `MainForm` `partial`. See [Jeto with Eto.Serialization.Xaml](../Declarative-UI/Jeto-with-Xaml) for what this gets you.
 
 ## What the template gives you
 

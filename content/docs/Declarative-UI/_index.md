@@ -1,9 +1,9 @@
 ---
-title: "Xeto and Jeto"
+title: "Declarative UI"
 weight: 5
 ---
 
-Instead of building your UI in code, you can describe it in a file and keep only the logic in C#. Eto.Forms supports two formats:
+Instead of building your UI step by step in code, you can declare what it looks like in a file and keep only the logic in C#. Eto.Forms supports two formats, Xeto and Jeto:
 
 | Format | Extension | Looks like |
 | --- | --- | --- |

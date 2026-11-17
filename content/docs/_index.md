@@ -13,7 +13,7 @@ The Eto.Forms Framework is a cross-platform User Interface framework that uses t
 - [Developer Extensions](./DevExtensions) - Live preview, IntelliSense and templates for Visual Studio, VS Code and Rider
 - [Tutorials](./Tutorials) - Learn how to use Eto.Forms with step by step examples
 - [Controls](./Controls) - List of all controls and containers supported out of the box by Eto.Forms
-- [Xeto and Jeto](./Xeto-and-Jeto) - Describe your UI in XAML or JSON files, and compile them into your app
+- [Declarative UI](./Declarative-UI) - Describe your UI in XAML (Xeto) or JSON (Jeto) files, and compile them into your app
 - [Data Binding](./Guides/Data-Binding) - How to use data binding and MVVM with Eto.Forms controls.
 - [Styling](./Guides/Styling) - How to apply platform-specific or common code to controls
 - [Custom Platform Controls](./Guides/Custom-Platform-Controls) - How to create your own platform-specific custom controls
