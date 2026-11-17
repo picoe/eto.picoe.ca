@@ -6,6 +6,7 @@
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-header-start">
+      {{- if not $owl }}{{ partial "sidebar-toggle.html" (dict "page" $page) }}{{ end }}
       <a class="brand" href="{{ relURL "/" }}">
         <img src="{{ "img/logo.svg" | relURL }}" alt="Eto.Forms logo" />
         <span>{{ site.Title }}</span>

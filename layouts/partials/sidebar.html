@@ -2,33 +2,70 @@
 {{- if or (eq $section "docs") (eq $section "api") -}}
   {{- $root := site.GetPage (printf "/%s" $section) -}}
   {{- if $root -}}
-    <aside class="site-sidebar">
-      <a class="sidebar-heading{{ if eq . $root }} current{{ end }}" href="{{ $root.RelPermalink }}">{{ $root.Title }}</a>
+    <aside class="site-sidebar" id="site-sidebar">
+      <div class="sidebar-top">
+        <a class="sidebar-heading{{ if eq . $root }} current{{ end }}" href="{{ $root.RelPermalink }}">{{ $root.Title }}</a>
+        {{ partial "sidebar-toggle.html" (dict "page" . "close" true) }}
+      </div>
       <nav class="sidebar-nav" aria-label="{{ $root.Title }} navigation">
         {{ partial "sidebar-tree.html" (dict "node" $root "current" .) }}
       </nav>
     </aside>
+    <div class="sidebar-backdrop" hidden></div>
     {{- /* Inline so the sidebar is positioned before first paint. */}}
     <script>
       (function () {
         var KEY = 'eto-sidebar-scroll';
-        var bar = document.currentScript.previousElementSibling;
+        var root = document.documentElement;
+        var bar = document.getElementById('site-sidebar');
+        var backdrop = bar.nextElementSibling;
         var saved = null;
         try { saved = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
-        // Only when the sidebar scrolls on its own; on narrow screens it's part of the page.
-        if (bar.scrollHeight > bar.clientHeight) {
-          if (saved !== null) {
-            bar.scrollTop = +saved;
-          } else {
-            // Arrived from elsewhere: centre the current item if it's out of view.
-            var cur = bar.querySelector('li.current > a');
-            if (cur) {
-              var top = cur.getBoundingClientRect().top - bar.getBoundingClientRect().top + bar.scrollTop;
-              if (top < bar.scrollTop || top + cur.offsetHeight > bar.scrollTop + bar.clientHeight)
-                bar.scrollTop = top - (bar.clientHeight - cur.offsetHeight) / 2;
-            }
-          }
+
+        // Centres the current item when it's out of view.
+        function reveal() {
+          var cur = bar.querySelector('li.current > a');
+          if (!cur) return;
+          var top = cur.getBoundingClientRect().top - bar.getBoundingClientRect().top + bar.scrollTop;
+          if (top < bar.scrollTop || top + cur.offsetHeight > bar.scrollTop + bar.clientHeight)
+            bar.scrollTop = top - (bar.clientHeight - cur.offsetHeight) / 2;
         }
+
+        // Only when the sidebar scrolls on its own; on narrow screens it's a drawer, revealed when opened.
+        if (bar.scrollHeight > bar.clientHeight) {
+          if (saved !== null) bar.scrollTop = +saved;
+          else reveal();
+        }
+
+        var opener = null;
+        function setOpen(open, from) {
+          if (open) {
+            opener = from;
+            root.setAttribute('data-sidebar-open', '');
+            backdrop.hidden = false;
+            reveal();
+            bar.querySelector('.sidebar-toggle').focus();
+          } else if (root.hasAttribute('data-sidebar-open')) {
+            root.removeAttribute('data-sidebar-open');
+            backdrop.hidden = true;
+            if (opener) opener.focus();
+          }
+          document.querySelectorAll('.sidebar-toggle').forEach(function (b) {
+            b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          var toggle = e.target.closest('.sidebar-toggle');
+          if (toggle) setOpen(!root.hasAttribute('data-sidebar-open'), toggle);
+          else if (e.target === backdrop) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setOpen(false);
+        });
+        // Back/forward cache would otherwise restore the page with the drawer still open.
+        window.addEventListener('pagehide', function () { setOpen(false); });
+
         bar.addEventListener('click', function (e) {
           if (e.target.closest('a')) {
             try { sessionStorage.setItem(KEY, bar.scrollTop); } catch (e) {}
