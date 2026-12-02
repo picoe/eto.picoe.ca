@@ -12,8 +12,12 @@ Instead of building your UI step by step in code, you can declare what it looks 
 
 Each file sits next to a code behind class of the same name, e.g. `MainForm.xeto` and `MainForm.xeto.cs`. The file describes the controls, and the class handles events and anything that needs code:
 
-```xml {title="MainForm.xeto"}
-<Form xmlns="http://schema.picoe.ca/eto.forms" Title="Hello" Padding="10">
+{{< code-tabs >}}
+
+```xaml {title="MainForm.xeto"}
+<Form xmlns="http://schema.picoe.ca/eto.forms"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Hello" Padding="10">
   <StackLayout Spacing="5">
     <TextBox x:Name="nameBox" PlaceholderText="Your name" />
     <Button Text="Say Hello" Click="HandleSayHello" />
@@ -21,7 +25,7 @@ Each file sits next to a code behind class of the same name, e.g. `MainForm.xeto
 </Form>
 ```
 
-```csharp {title="MainForm.xeto.cs"}
+```csharp {tab="xaml" title="MainForm.xeto.cs"}
 using Eto.Forms;
 using Eto.Serialization.Xaml;
 
@@ -38,6 +42,42 @@ public partial class MainForm : Form
     }
 }
 ```
+
+```json {title="MainForm.jeto"}
+{
+  "$type": "Form",
+  "Title": "Hello",
+  "Padding": "10",
+  "Content": {
+    "$type": "StackLayout",
+    "Spacing": "5",
+    "Items": [
+      { "$type": "TextBox", "$name": "nameBox", "PlaceholderText": "Your name" },
+      { "$type": "Button", "Text": "Say Hello", "Click": "HandleSayHello" }
+    ]
+  }
+}
+```
+
+```csharp {tab="json" title="MainForm.jeto.cs"}
+using Eto.Forms;
+using Eto.Serialization.Xaml;
+
+public partial class MainForm : Form
+{
+    public MainForm()
+    {
+        JetoReader.Load(this);
+    }
+
+    void HandleSayHello(object sender, EventArgs e)
+    {
+        MessageBox.Show(this, $"Hello, {nameBox.Text}!");
+    }
+}
+```
+
+{{< /code-tabs >}}
 
 The [project templates](../QuickStart) can create either kind for you with `dotnet new etoapp -m xaml` or `-m json`, and the [developer extensions](../DevExtensions) give you a live preview and IntelliSense while you edit them.
 
