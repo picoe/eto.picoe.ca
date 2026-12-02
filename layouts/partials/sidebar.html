@@ -4,8 +4,8 @@
   {{- if $root -}}
     <aside class="site-sidebar" id="site-sidebar">
       <div class="sidebar-top">
-        <a class="sidebar-heading{{ if eq . $root }} current{{ end }}" href="{{ $root.RelPermalink }}">{{ $root.Title }}</a>
         {{ partial "sidebar-toggle.html" (dict "page" . "close" true) }}
+        <a class="sidebar-heading{{ if eq . $root }} current{{ end }}" href="{{ $root.RelPermalink }}">{{ $root.Title }}</a>
       </div>
       <nav class="sidebar-nav" aria-label="{{ $root.Title }} navigation">
         {{ partial "sidebar-tree.html" (dict "node" $root "current" .) }}

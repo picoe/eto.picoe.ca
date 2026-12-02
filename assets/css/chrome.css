@@ -249,9 +249,12 @@
   cursor: pointer;
 }
 
-.sidebar-toggle:hover {
-  color: var(--color-primary-dark);
-  background: rgba(119, 207, 230, 0.15);
+/* Hover only where there is a pointer; a tap on a phone would otherwise leave it lit. */
+@media (hover: hover) {
+  .sidebar-toggle:hover {
+    color: var(--color-primary-dark);
+    background: rgba(119, 207, 230, 0.15);
+  }
 }
 
 .sidebar-toggle svg {

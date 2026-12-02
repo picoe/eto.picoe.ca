@@ -653,8 +653,7 @@ blockquote {
 .sidebar-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin-bottom: 0.75rem;
 }
 
@@ -696,6 +695,11 @@ blockquote {
   }
 
   /* Visible at once, so focus can move into it. */
+  /* Puts the close button exactly over the header's open button, so a second tap closes. */
+  .sidebar-top {
+    margin: -7px 0 0.75rem -6px;
+  }
+
   :root[data-sidebar-open] .site-sidebar {
     transform: none;
     visibility: visible;

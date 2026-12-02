@@ -124,9 +124,33 @@ pre,
     transition: transform 0.2s ease;
   }
 
+  /* Owl's button closes it, styled like the header's and placed exactly over it, so a second tap
+     closes. The tree's top bar grows to hold it. */
   :root[data-sidebar-open] #sidebar-toggle.docked {
     position: fixed;
     z-index: 51;
+    top: 9px;
+    left: 10px;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--color-muted);
+  }
+
+  :root[data-sidebar-open] #sidebar-toggle.docked svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 1.5;
+  }
+
+  .sidebar {
+    --tree-bar: 50px;
+  }
+
+  .layout:has(> #sidebar-toggle.docked) .sidebar-toolbar {
+    padding-left: 3.1rem;
   }
 
   /* Dims the page behind; a tap on it reaches Owl, which closes the tree. */
