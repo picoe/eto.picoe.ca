@@ -1,9 +1,27 @@
 {{- /* The phone-width button that shows or hides the docs sidebar, drawn like the API pages' one.
-       Pass "close" for the copy inside the sidebar itself. */ -}}
+       Pass "close" for the copy inside the sidebar itself, or "owl" for the API pages' header, where
+       it works Owl's own toggle. */ -}}
 {{- $page := .page -}}
-{{- if or (eq $page.Section "docs") (eq $page.Section "api") -}}
-<button type="button" class="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="false"
+{{- if or .owl (eq $page.Section "docs") (eq $page.Section "api") -}}
+<button type="button" class="sidebar-toggle"{{ if .owl }} data-owl{{ end }} aria-controls="{{ if .owl }}sidebar{{ else }}site-sidebar{{ end }}" aria-expanded="false"
         title="{{ if .close }}Close menu{{ else }}Show menu{{ end }}" aria-label="{{ if .close }}Close menu{{ else }}Show menu{{ end }}">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="4.25" width="17.5" height="15.5" rx="2"/><path d="M9.25 4.25v15.5"/></svg>
 </button>
+{{- if .owl }}
+<script>
+(function () {
+  var button = document.currentScript.previousElementSibling;
+  var root = document.documentElement;
+  button.addEventListener('click', function (e) {
+    // Owl closes its tree on any click outside its own button, this one included.
+    e.stopPropagation();
+    var owl = document.getElementById('sidebar-toggle');
+    if (owl) owl.click();
+  });
+  new MutationObserver(function () {
+    button.setAttribute('aria-expanded', root.hasAttribute('data-sidebar-open') ? 'true' : 'false');
+  }).observe(root, { attributes: true, attributeFilter: ['data-sidebar-open'] });
+})();
+</script>
+{{- end }}
 {{- end -}}

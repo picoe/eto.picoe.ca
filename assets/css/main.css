@@ -662,38 +662,8 @@ blockquote {
   margin-bottom: 0;
 }
 
-/* Only on narrow screens, where the sidebar becomes a drawer. */
-.sidebar-toggle,
 .sidebar-backdrop {
   display: none;
-}
-
-.sidebar-toggle {
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: none;
-  border-radius: 0.5rem;
-  background: none;
-  color: var(--color-muted);
-  cursor: pointer;
-}
-
-.sidebar-toggle:hover {
-  color: var(--color-primary-dark);
-  background: rgba(119, 207, 230, 0.15);
-}
-
-.sidebar-toggle svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
 }
 
 @media (max-width: 960px) {
@@ -705,11 +675,6 @@ blockquote {
 
   .sidebar-toggle {
     display: inline-flex;
-  }
-
-  /* Pulled into the header's padding, so the icon lines up with the page's edge. */
-  .site-header .sidebar-toggle {
-    margin-left: -0.35rem;
   }
 
   .site-sidebar {
