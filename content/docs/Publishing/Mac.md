@@ -59,6 +59,46 @@ To give a Mac app to other people it needs to be code signed and [notarized](htt
 
 The `.app` is signed first, so the `.dmg` and `.pkg` both contain a signed app. Then each installer is signed, sent to Apple to be notarized, and the result is stapled to it so it opens even when the user is offline.
 
+### Running unsigned builds while testing
+
+You don't need to sign or notarize to run your app during development. The example above only signs Release builds, so Debug builds are left alone.
+
+**On the Mac that built it**, the `.app`, `.dmg` and `.pkg` all open normally. macOS only checks files that were downloaded, e.g. from a browser, AirDrop, chat apps, or your CI's build artifacts.
+
+**On another Mac**, or after downloading a build, macOS says the app "can't be opened" or "is damaged". To run it anyway, do one of these:
+
+- Clear the downloaded flag from the `.app`, `.dmg` or `.pkg` before opening it:
+
+    ```sh
+    xattr -dr com.apple.quarantine MyApp.app
+    ```
+
+- Try to open it once, then click **Open Anyway** in **System Settings › Privacy & Security**.
+- Install a `.pkg` from the terminal, which skips the check:
+
+    ```sh
+    sudo installer -pkg MyApp.pkg -target /
+    ```
+
+### Testing signing
+
+Notarizing can take several minutes, so to check signing on its own, turn notarization off for a build:
+
+```sh
+dotnet build -c Release -p:EnableNotarization=False
+```
+
+Then check the results:
+
+| Command | What it tells you |
+| --- | --- |
+| `codesign --verify --deep --strict --verbose=2 MyApp.app` | The app's signature is valid and nothing in it changed after signing. |
+| `spctl --assess --verbose MyApp.app` | Whether macOS will open the app when it's downloaded. Says `Unnotarized Developer ID` until it's notarized. |
+| `spctl --assess --type install --verbose MyApp.pkg` | The same for a `.pkg`. |
+| `xcrun stapler validate MyApp.dmg` | The notarization is stapled to the `.dmg` or `.pkg`, so it opens offline. |
+
+To see what a user sees, upload the `.dmg` or `.pkg` somewhere and download it with a browser, or AirDrop it to another Mac.
+
 ## Options
 
 All of these are optional.
